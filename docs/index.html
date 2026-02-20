@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oncology Diagnostics — Industry Analysis</title>
+<style>
+    /* ============================
+       BASE & TYPOGRAPHY
+       ============================ */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+        background: #f5f2ed;
+        color: #2c2c2c;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrapper {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+    }
+
+    /* ============================
+       HEADER
+       ============================ */
+    .report-header {
+        margin-bottom: 40px;
+    }
+
+    .report-header .category-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #4a6741;
+        margin-bottom: 10px;
+    }
+
+    .report-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .report-header .meta-line {
+        font-size: 13px;
+        color: #888;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .report-header .meta-line span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .header-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e5e0d8;
+        border-radius: 10px;
+        padding: 18px 20px;
+    }
+
+    .stat-card .stat-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 4px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+    .stat-card .stat-sub {
+        font-size: 12px;
+        color: #999;
+        margin-top: 2px;
+    }
+
+    /* ============================
+       CARDS
+       ============================ */
+    .card {
+        background: #fff;
+        border: 1px solid #e5e0d8;
+        border-radius: 12px;
+        padding: 32px;
+        margin-bottom: 24px;
+    }
+
+    .card-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #ebe7e0;
+        padding-bottom: 16px;
+    }
+
+    .card-header h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.2px;
+    }
+
+    .card-header .section-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #4a6741;
+    }
+
+    /* ============================
+       CHART FRAMES
+       ============================ */
+    .chart-description {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 16px;
+        margin-top: -8px;
+    }
+
+    .chart-frame iframe {
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        background: #faf8f5;
+    }
+
+    /* ============================
+       DATA TABLES
+       ============================ */
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .data-table thead th {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #999;
+        padding: 10px 12px;
+        border-bottom: 2px solid #ebe7e0;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .data-table thead th.left {
+        text-align: left;
+    }
+
+    .data-table tbody td {
+        padding: 11px 12px;
+        border-bottom: 1px solid #f2eeea;
+        vertical-align: middle;
+    }
+
+    .data-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+        background: #faf8f5;
+    }
+
+    td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
+        font-size: 12px;
+    }
+
+    td.seg-name-cell {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .seg-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .positive {
+        color: #4a6741;
+        font-weight: 600;
+    }
+
+    .negative {
+        color: #c45a5a;
+        font-weight: 600;
+    }
+
+    .na {
+        color: #ccc;
+    }
+
+    /* Confidence tags */
+    .conf-tag {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+    }
+
+    .conf-high {
+        background: #e6f0e6;
+        color: #3a6b3a;
+    }
+
+    .conf-med {
+        background: #f5ecd7;
+        color: #7a6830;
+    }
+
+    .conf-low {
+        background: #f5dfdf;
+        color: #8b3a3a;
+    }
+
+    /* ============================
+       COST BREAKDOWN SECTION
+       ============================ */
+    .cost-segment-block {
+        margin-bottom: 24px;
+    }
+
+    .cost-segment-block h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cost-table {
+        font-size: 12px;
+    }
+
+    .cost-table thead th {
+        font-size: 9px;
+    }
+
+    .cost-table tbody td {
+        padding: 8px 10px;
+    }
+
+    /* ============================
+       OUTLIER ANALYSIS
+       ============================ */
+    .outlier-entry {
+        border: 1px solid #e5e0d8;
+        border-radius: 10px;
+        padding: 24px;
+        margin-bottom: 20px;
+        background: #faf8f5;
+    }
+
+    .outlier-entry.outlier-positive {
+        border-left: 4px solid #4a6741;
+    }
+
+    .outlier-entry.outlier-negative {
+        border-left: 4px solid #c45a5a;
+    }
+
+    .outlier-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .outlier-indicator {
+        font-size: 18px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    .outlier-indicator.positive {
+        background: #e6f0e6;
+        color: #3a6b3a;
+        font-weight: 400;
+    }
+
+    .outlier-indicator.negative {
+        background: #f5dfdf;
+        color: #8b3a3a;
+        font-weight: 400;
+    }
+
+    .outlier-company h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0 0 4px 0;
+    }
+
+    .outlier-tag {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 4px;
+        display: inline-block;
+    }
+
+    .outlier-tag.positive {
+        background: #e6f0e6;
+        color: #3a6b3a;
+        font-weight: 700;
+    }
+
+    .outlier-tag.negative {
+        background: #f5dfdf;
+        color: #8b3a3a;
+        font-weight: 700;
+    }
+
+    .outlier-metrics {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .metric-pill {
+        background: #fff;
+        border: 1px solid #e5e0d8;
+        border-radius: 8px;
+        padding: 10px 16px;
+        text-align: center;
+    }
+
+    .metric-pill .metric-label {
+        display: block;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 4px;
+    }
+
+    .metric-pill .metric-value {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a1a;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .metric-pill .metric-value.pos { color: #4a6741; }
+    .metric-pill .metric-value.neg { color: #c45a5a; }
+
+    .outlier-drivers {
+        margin-bottom: 12px;
+    }
+
+    .outlier-drivers h4 {
+        font-size: 11px;
+        font-weight: 700;
+        color: #666;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin: 0 0 8px 0;
+    }
+
+    .outlier-drivers ul {
+        padding-left: 18px;
+        margin: 0;
+    }
+
+    .outlier-drivers li {
+        font-size: 13px;
+        color: #444;
+        line-height: 1.7;
+        margin-bottom: 4px;
+    }
+
+    .outlier-narrative {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e0d8;
+    }
+
+    .outlier-narrative p {
+        font-size: 13px;
+        color: #444;
+        line-height: 1.7;
+        margin: 0 0 10px 0;
+    }
+
+    .outlier-cost-changes {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+
+    .cost-change-chip {
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        background: #f0ede8;
+        color: #666;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================
+       KEY OBSERVATIONS
+       ============================ */
+    .observations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+    }
+
+    .obs-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #444;
+        padding: 12px 16px;
+        background: #faf8f5;
+        border-radius: 8px;
+        border-left: 3px solid #4a6741;
+    }
+
+    .obs-bullet {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: #4a6741;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 7px;
+    }
+
+    /* ============================
+       METHODOLOGY
+       ============================ */
+    .methodology-section {
+        background: #faf8f5;
+        border: 1px solid #ebe7e0;
+        border-radius: 10px;
+        padding: 24px 28px;
+        margin-top: 8px;
+    }
+
+    .methodology-section h3 {
+        font-size: 13px;
+        font-weight: 700;
+        color: #666;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+    }
+
+    .methodology-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .methodology-section li {
+        font-size: 12px;
+        color: #777;
+        line-height: 1.7;
+        padding-left: 16px;
+        position: relative;
+    }
+
+    .methodology-section li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 4px;
+        height: 4px;
+        background: #bbb;
+        border-radius: 50%;
+    }
+
+    .confidence-key {
+        display: flex;
+        gap: 16px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e0d8;
+        flex-wrap: wrap;
+    }
+
+    .confidence-key span {
+        font-size: 11px;
+        color: #888;
+    }
+
+    /* ============================
+       FOOTER
+       ============================ */
+    .report-footer {
+        text-align: center;
+        padding-top: 32px;
+        color: #bbb;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    /* ============================
+       RESPONSIVE
+       ============================ */
+    @media (max-width: 768px) {
+        .page-wrapper {
+            padding: 24px 16px 60px;
+        }
+        .card {
+            padding: 20px;
+        }
+        .report-header h1 {
+            font-size: 24px;
+        }
+        .header-stats {
+            grid-template-columns: 1fr 1fr;
+        }
+        .chart-frame iframe {
+            height: 500px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="report-header">
+        <div class="category-label">Industry Analysis &middot; Market Report</div>
+        <h1>Oncology Diagnostics</h1>
+        <div class="meta-line">
+            <span>Generated 2026-02-19</span>
+            <span>&middot;</span>
+            <span>5 years analyzed</span>
+            <span>&middot;</span>
+            <span>Confidence: <span class="conf-tag conf-med">MED</span></span>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Market</div>
+                <div class="stat-value">$19.8B</div>
+                <div class="stat-sub">public company revenue</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Segments</div>
+                <div class="stat-value">8</div>
+                <div class="stat-sub">market sub-categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Companies</div>
+                <div class="stat-value">32</div>
+                <div class="stat-sub">public companies tracked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Data Source</div>
+                <div class="stat-value">SEC 10-K</div>
+                <div class="stat-sub">XBRL-tagged filings</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         CHARTS — main analysis charts (excl. cost breakdown)
+         ============================================================ -->
+    
+    <div class="card">
+        <div class="card-header">
+            <h2>Growth vs Margin</h2>
+            <span class="section-label">Strategic Position</span>
+        </div>
+        <p class="chart-description">Revenue growth rate vs. operating margin by segment</p>
+        <div class="chart-frame">
+            <iframe src="growth_margin.html" style="height:640px" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Market Share Over Time</h2>
+            <span class="section-label">Competitive Dynamics</span>
+        </div>
+        <p class="chart-description">Company market share evolution — all players that operated in the space, including entries and exits</p>
+        <div class="chart-frame">
+            <iframe src="market_share_timeline.html" style="height:640px" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Profit Pool</h2>
+            <span class="section-label">Capital Allocation</span>
+        </div>
+        <p class="chart-description">Operating margin vs. share of invested capital</p>
+        <div class="chart-frame">
+            <iframe src="profit_pool.html" style="height:640px" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Market Share Stability</h2>
+            <span class="section-label">Competitive Dynamics</span>
+        </div>
+        <p class="chart-description">Year-over-year market share instability index</p>
+        <div class="chart-frame">
+            <iframe src="market_share_stability.html" style="height:640px" loading="lazy"></iframe>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         OUTLIER PERFORMANCE ANALYSIS
+         ============================================================ -->
+    
+    <div class="card">
+        <div class="card-header">
+            <h2>Outlier Performance Analysis</h2>
+            <span class="section-label">Company Deep Dives</span>
+        </div>
+        <p class="chart-description">
+            Companies with statistically unusual growth trajectories or profitability
+            changes over the 10-year analysis period (modified z-score &ge; 1.5).
+        </p>
+        
+        <div class="outlier-entry outlier-positive">
+            <div class="outlier-header">
+                <div class="outlier-indicator positive">&#9650;</div>
+                <div class="outlier-company">
+                    <h3>EXACT SCIENCES CORP (EXAS)</h3>
+                    <span class="outlier-tag positive">GROWTH &AMP; PROFITABILITY OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+47.3%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2016&rarr;2025)</span>
+                    <span class="metric-value">$99M &rarr; $3.2B</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value pos">+163.7pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2016&rarr;2025)</span>
+                    <span class="metric-value">-170.1% &rarr; -6.4%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">COGS -15.2pp</span><span class="cost-change-chip">R&D -17.6pp</span><span class="cost-change-chip">S&M -81.2pp</span><span class="cost-change-chip">G&A -50.0pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>Cologuard franchise created a new CRC screening category — FDA approved the original Cologuard stool DNA test in August 2014, and CMS granted Medicare coverage at $502/test in October 2014. Cologuard volumes scaled from ~100K tests in its first full year to over 4 million annually by 2024, driving screening revenue past $2.1B.</li><li>$2.8B Genomic Health acquisition (Nov 2019) transformed EXAS into a diversified oncology diagnostics platform — Oncotype DX (21-gene breast cancer recurrence assay used in 100+ countries) added ~$600-650M in annual high-margin revenue and established an international commercial footprint.</li><li>Guideline inclusion massively expanded addressable market — ACS lowered recommended CRC screening start age from 50 to 45 in 2018; USPSTF followed in May 2021. Cologuard's inclusion in USPSTF Grade A recommendations expanded the eligible U.S. population from ~85M to over 110M adults.</li><li>Cologuard Plus (next-gen multitarget stool DNA) received FDA approval in March 2025 — improved specificity (>90% vs ~87% for Cologuard 1.0) while maintaining high CRC sensitivity, addressing the key criticism of false positives.</li><li>Operating leverage from scaling a laboratory-based, high-fixed-cost model — COGS declined from ~45% of revenue (2016) to ~30% by FY2025 through lab automation. Operating margin improved from -170% to -6.4%, a 164pp improvement, though sustained GAAP profitability has not yet been achieved due to heavy S&M investment ($1.05B, 32% of revenue in FY2025).</li><li>Favorable reimbursement dynamics created durable moats — CMS national coverage at $508.87, expanding private payer contracts, and a three-year rescreening interval built recurring revenue while the Cologuard Cares patient compliance program addressed adherence.</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Exact Sciences' transformation from a single-product startup to a nearly $3.2B oncology diagnostics platform represents one of the most dramatic growth stories in diagnostics over the past decade. The company's trajectory was anchored by Cologuard, a multitarget stool DNA test for colorectal cancer screening that received simultaneous FDA premarket approval and CMS national coverage in late 2014 — a rare dual regulatory-reimbursement milestone. Between FY2016 and FY2018, revenue grew from $99M to $454M as Cologuard volumes surged past 1.7M completed tests, driven by massive direct-to-consumer advertising, a 700+ rep physician sales force, and inclusion in key clinical guidelines. The product addressed a genuine unmet need: roughly one-third of eligible Americans were not current on CRC screening, and Cologuard offered an FDA-approved, at-home alternative backed by strong clinical evidence from the DeeP-C trial (92% CRC sensitivity).</p>
+<p>The November 2019 acquisition of Genomic Health for $2.8B in stock was strategically consequential. Oncotype DX — the 21-gene expression assay guiding chemotherapy decisions for early-stage breast cancer — was already generating over $400M annually with positive margins, supported by Level 1 evidence from TAILORx. This acquisition diversified Exact Sciences beyond a single screening product, added a mature and profitable precision oncology franchise, and established an international commercial footprint. However, integration coincided with COVID-19, which severely disrupted cancer screening volumes and inflated operating losses (-51.5% margin in FY2020).</p>
+<p>The path toward profitability from 2021 onward has been driven by revenue acceleration and operating leverage. Cologuard volumes exceeded 4 million by 2024, while COGS efficiency improved from 45% to ~30% of revenue through lab automation. The competitive landscape intensified with Guardant Health's Shield blood-based CRC screening test receiving FDA approval in July 2024, but Cologuard's substantial installed base, superior sensitivity data, established reimbursement, and the upcoming Cologuard Plus launch position Exact Sciences to defend its dominant share of the non-invasive CRC screening market.</p>
+                </div>
+        </div>
+        <div class="outlier-entry outlier-positive">
+            <div class="outlier-header">
+                <div class="outlier-indicator positive">&#9650;</div>
+                <div class="outlier-company">
+                    <h3>Guardant Health, Inc. (GH)</h3>
+                    <span class="outlier-tag positive">GROWTH &AMP; PROFITABILITY OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+52.5%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2016&rarr;2024)</span>
+                    <span class="metric-value">$25M &rarr; $739M</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value pos">+113.6pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2016&rarr;2024)</span>
+                    <span class="metric-value">-173.7% &rarr; -60.0%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">COGS -48.4pp</span><span class="cost-change-chip">R&D +4.0pp</span><span class="cost-change-chip">S&M -54.4pp</span><span class="cost-change-chip">G&A -14.9pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>Guardant360 CDx pioneered liquid biopsy for therapy selection — the first FDA-approved comprehensive liquid biopsy companion diagnostic, enabling tumor genomic profiling from a simple blood draw rather than invasive tissue biopsy. Approved for multiple cancer types and therapy pairings.</li><li>Shield blood-based CRC screening test received FDA approval (July 2024) — the first blood test approved for average-risk colorectal cancer screening, opening a massive new market estimated at $10B+ and directly competing with Exact Sciences' Cologuard.</li><li>Revenue grew 29x from $25M (2016) to $739M (2024) at 53% CAGR — driven by rapid adoption of Guardant360 across oncology clinics for advanced cancer therapy selection and the emerging MRD monitoring franchise (GuardantReveal).</li><li>Multi-product platform spanning therapy selection, screening, and MRD monitoring — Guardant360 CDx (advanced cancer), Shield (CRC screening), and GuardantReveal (minimal residual disease detection) address the full cancer testing continuum from a single cfDNA platform technology.</li><li>Operating margin improved from -174% to -60% (+114pp) — reflecting revenue scale and COGS leverage (COGS intensity fell 48pp), though the company remains deeply unprofitable due to heavy Shield commercialization investment and R&D spending (~$287M, 39% of revenue).</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Guardant Health has established itself as the leading pure-play liquid biopsy company in oncology, growing from $25M in revenue (2016) to $739M (2024) — a 29x increase at 53% CAGR. The company's foundational product, Guardant360, pioneered comprehensive genomic profiling from circulating tumor DNA (ctDNA) in blood samples, eliminating the need for invasive tissue biopsies that many advanced cancer patients cannot undergo. Guardant360 received FDA approval as a companion diagnostic and is now used by oncologists nationwide to identify actionable mutations for targeted therapy selection across lung, breast, colorectal, and other cancer types.</p>
+<p>The transformational strategic event was the FDA approval of Shield — Guardant's blood-based colorectal cancer screening test — in July 2024. Shield is the first blood test approved for average-risk CRC screening, directly challenging Exact Sciences' Cologuard stool-based test. While Shield's initial sensitivity for CRC (83%) is lower than Cologuard's (92%), the convenience advantage of a blood draw versus stool collection could significantly expand the screened population. Guardant is investing heavily in Shield commercialization (contributing to the -60% operating margin), but the addressable CRC screening market exceeds $10B in the U.S. alone.</p>
+<p>From a financial trajectory perspective, the -174% to -60% operating margin improvement reflects classic high-growth diagnostics economics: fixed laboratory and platform costs being absorbed by rapidly growing test volumes. COGS intensity fell 48pp as Guardant achieved throughput efficiencies in its Redwood City laboratory. However, the company continues to invest aggressively in R&D ($287M, 39% of revenue) to advance Shield, GuardantReveal (MRD monitoring), and next-generation multi-cancer early detection capabilities. The path to profitability depends on Shield commercial uptake, payer coverage expansion, and continued growth of the core Guardant360 franchise.</p>
+                </div>
+        </div>
+        <div class="outlier-entry outlier-positive">
+            <div class="outlier-header">
+                <div class="outlier-indicator positive">&#9650;</div>
+                <div class="outlier-company">
+                    <h3>VERACYTE, INC. (VCYT)</h3>
+                    <span class="outlier-tag positive">GROWTH &AMP; PROFITABILITY OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+27.7%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2015&rarr;2024)</span>
+                    <span class="metric-value">$50M &rarr; $446M</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value pos">+71.2pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2015&rarr;2024)</span>
+                    <span class="metric-value">-67.6% &rarr; 3.6%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">COGS -7.7pp</span><span class="cost-change-chip">R&D -10.3pp</span><span class="cost-change-chip">S&M -29.7pp</span><span class="cost-change-chip">G&A -20.8pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>Afirma thyroid test established the foundation — the Genomic Sequencing Classifier became the standard-of-care molecular test for indeterminate thyroid nodules, reducing unnecessary surgeries and achieving ATA and NCCN guideline inclusion.</li><li>Decipher Biosciences acquisition (March 2021, ~$600M) was transformational — Decipher Prostate genomic classifier (NCCN Category 1 for predicting metastatic risk) doubled Veracyte's addressable market and drove revenue from $118M (2020) to $220M (2021).</li><li>NanoString nCounter technology acquisition (2023) expanded the platform — added Prosigna breast cancer assay (PAM50-based) and a decentralized testing capability, enabling hospitals to run Veracyte tests in-house rather than via central reference lab.</li><li>First operating profitability achieved in 2024 at +3.6% margin — revenue grew 23% to $446M while opex grew only 10%, demonstrating operating leverage across the multi-test portfolio (thyroid, prostate, breast cancer).</li><li>Multi-test portfolio reduces single-product risk — three cancer-type franchises with favorable reimbursement enable sales force leverage and diversified revenue, with the same oncology-focused reps selling multiple tests.</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Veracyte's transformation from a single-product thyroid diagnostics company to a multi-cancer genomic diagnostics platform is one of the most compelling M&A-driven growth stories in precision oncology. The company's original thesis — that molecular genomics could replace invasive surgical biopsies and guide therapy decisions — proved correct with Afirma, which grew steadily from $49.5M (2015) to $120M (2019). But the 2021 Decipher Biosciences acquisition was the catalyst that changed the trajectory: Decipher Prostate had achieved strong clinical validation and NCCN Category 1 recommendation for predicting metastatic risk and guiding radiation therapy decisions. Veracyte overnight doubled its addressable market and gained a test with strong volume growth.</p>
+<p>The 2023 NanoString nCounter acquisition was strategically complementary: it brought Prosigna (FDA-cleared Breast Cancer Prognostic Gene Signature Assay) plus an instrument platform for decentralized testing. This positions Veracyte to offer a portfolio spanning thyroid, prostate, and breast cancer — three of the highest-volume cancer types. The path from -68% operating margin (2015) to +3.6% (2024) reflects organic operating leverage on Afirma plus successful M&A integration. The 2024 profitability milestone was achieved at $446M revenue, and the cost structure (36% COGS, 15.5% R&D, 21.4% S&M, 24.8% G&A) suggests meaningful further margin expansion as acquisition-related amortization and integration costs roll off.</p>
+                </div>
+        </div>
+        <div class="outlier-entry outlier-positive">
+            <div class="outlier-header">
+                <div class="outlier-indicator positive">&#9650;</div>
+                <div class="outlier-company">
+                    <h3>CASTLE BIOSCIENCES INC (CSTL)</h3>
+                    <span class="outlier-tag positive">POSITIVE GROWTH OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+51.7%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2020&rarr;2024)</span>
+                    <span class="metric-value">$63M &rarr; $332M</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value pos">+13.1pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2020&rarr;2024)</span>
+                    <span class="metric-value">-10.4% &rarr; 2.6%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">COGS +2.7pp</span><span class="cost-change-chip">R&D -5.5pp</span><span class="cost-change-chip">SG&A -16.6pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>DecisionDx-Melanoma was the original growth engine — the 31-gene expression profile test predicts metastatic risk in cutaneous melanoma at diagnosis, guiding surveillance intensity and sentinel lymph node biopsy decisions. Achieved NCCN guideline inclusion and rapid adoption across dermatologists.</li><li>Aggressive product portfolio expansion beyond melanoma — DecisionDx-SCC (squamous cell carcinoma), TissueCypher (Barrett's esophagus/esophageal cancer risk), MyPath Melanoma, and IDgenetix (mental health pharmacogenomics via AltheaDx acquisition in 2021) broadened the revenue base.</li><li>Extraordinary revenue acceleration in 2023-2024 — revenue jumped from $137M (2022) to $220M (2023) to $332M (2024), a 51% YoY increase in 2024, driven by surging DecisionDx test volumes and emerging TissueCypher contribution in gastroenterology.</li><li>Path to profitability achieved in 2024 (+2.6% margin) — revenue grew 51% ($112M) while opex grew only 12% ($34M), demonstrating strong operating leverage. COGS/revenue of 18% reflects the inherently high-margin centralized molecular diagnostics model.</li><li>Dermatology-focused commercial model enables efficient coverage — the concentrated dermatology oncology specialist community is relatively small, enabling effective coverage with a targeted sales force and faster adoption than broadly targeted diagnostics companies.</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Castle Biosciences represents the archetype of a successful precision oncology diagnostics company built from a single validated test into a growing platform. DecisionDx-Melanoma addressed a genuine unmet need: melanoma staging at diagnosis was historically based on crude pathological features (Breslow depth, ulceration), and clinicians lacked a molecular tool to risk-stratify patients for surveillance intensity. The 31-gene expression profile test achieved NCCN guideline inclusion and rapidly gained adoption among dermatologists and dermatologic surgeons. The company IPO'd in July 2019 at approximately $43M in annual revenue.</p>
+<p>The post-IPO story is one of deliberate portfolio diversification funded by the melanoma franchise. The 2021 AltheaDx acquisition and simultaneous buildout of DecisionDx-SCC, TissueCypher, and MyPath required substantial investment, pushing margins to -53% in 2022. But the investment paid off: by 2024, revenue reached $332M with +2.6% operating margin, indicating the new products are scaling effectively. The COGS-to-revenue ratio of 18% reflects the inherently high-margin nature of centralized molecular diagnostics, and the path to double-digit operating margins appears achievable as SGA leverage continues.</p>
+                </div>
+        </div>
+        <div class="outlier-entry outlier-positive">
+            <div class="outlier-header">
+                <div class="outlier-indicator positive">&#9650;</div>
+                <div class="outlier-company">
+                    <h3>Fulgent Genetics, Inc. (FLGT)</h3>
+                    <span class="outlier-tag positive">POSITIVE GROWTH OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+47.4%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2017&rarr;2024)</span>
+                    <span class="metric-value">$19M &rarr; $283M</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value neg">-7.5pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2017&rarr;2024)</span>
+                    <span class="metric-value">-18.6% &rarr; -26.1%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">COGS +16.5pp</span><span class="cost-change-chip">R&D -5.3pp</span><span class="cost-change-chip">S&M -9.7pp</span><span class="cost-change-chip">G&A +3.1pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>Lightning-fast COVID-19 PCR testing pivot leveraged existing NGS lab infrastructure — the pre-pandemic $33M/year genetic testing company won large state, university, and corporate testing contracts, with revenue exploding from $33M (FY2019) to $422M (FY2020) to a peak of $993M (FY2021).</li><li>COVID testing was extraordinarily profitable at ~68% operating margin — generating over $500M in net income in FY2021 alone and $1.2B+ in cumulative cash that funded the subsequent acquisition strategy.</li><li>Inform Diagnostics acquisition (Dec 2021, ~$230M) was the critical strategic bet — the anatomic pathology services company added ~$150-180M in annual revenue but brought high fixed costs (pathologist salaries, lab facilities) that proved burdensome post-COVID.</li><li>COVID revenue collapsed 71% from peak — from $993M (FY2021) to $289M (FY2023) and $284M (FY2024) as at-home rapid tests proliferated and mandates ended, leaving Fulgent with a cost base sized for a much larger business.</li><li>Post-COVID operating margins are worse than pre-pandemic — COGS rose from 46% to 62% of revenue (reflecting Inform Diagnostics' cost structure), and operating margin of -26% (FY2024) is worse than the -19% of FY2017 despite the company being 15x larger.</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Fulgent Genetics is the most dramatic COVID-distortion story in oncology diagnostics. Pre-pandemic, Fulgent was a small but growing NGS-based genetic testing company with $33M in FY2019 revenue, offering low-cost hereditary cancer, rare disease, and carrier screening panels. The company's existing high-throughput laboratory infrastructure enabled a remarkably fast pivot to COVID-19 RT-PCR testing, winning contracts with major universities, state agencies, and corporate clients. Revenue soared to $422M (FY2020) and peaked at $993M (FY2021) — a 30x increase from FY2019 in just two years — with operating margins near 68%.</p>
+<p>The critical strategic decision came in late 2021: Fulgent used ~$230M of COVID cash to acquire Inform Diagnostics, a pathology laboratory services company, intended to transform it into a broader precision diagnostics platform. However, integration coincided precisely with the collapse of COVID testing revenue. The post-COVID Fulgent is roughly a $280-290M revenue company — about 8-9x its pre-pandemic size (reflecting genuine core growth plus Inform) — but carrying a cost base ($349M in FY2024 opex) sized for a much larger business. The operating margin of -26% in FY2024 is actually worse than -19% in FY2017, despite the company being 15x larger. The central question is whether Fulgent's diversified platform strategy — spanning NGS-based oncology panels, Inform Diagnostics anatomic pathology, and pharma services — can achieve operating leverage and eventually reach profitability.</p>
+                </div>
+        </div>
+        <div class="outlier-entry outlier-negative">
+            <div class="outlier-header">
+                <div class="outlier-indicator negative">&#9660;</div>
+                <div class="outlier-company">
+                    <h3>MYRIAD GENETICS INC (MYGN)</h3>
+                    <span class="outlier-tag negative">NEGATIVE PROFITABILITY OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+1.6%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2016&rarr;2024)</span>
+                    <span class="metric-value">$740M &rarr; $838M</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value neg">-35.5pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2016&rarr;2024)</span>
+                    <span class="metric-value">20.7% &rarr; -14.7%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">R&D +4.0pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>Supreme Court BRCA patent invalidation (June 2013, AMP v. Myriad Genetics) destroyed the monopoly moat — the unanimous 9-0 ruling that naturally occurring human genes cannot be patented opened the market to competitors like Invitae, Ambry Genetics, and Color Genomics, who entered with panels priced at a fraction of Myriad's $3,000-$4,000/test.</li><li>Failed diversification-through-acquisition strategy bloated costs — $1B+ spent acquiring Assurex Health (GeneSight, ~$410M), Counsyl (prenatal, ~$375M), Crescendo Bioscience (Vectra autoimmune), and others, pushing SGA from $359M (FY2016) to $557M (FY2019) across disparate therapeutic areas.</li><li>COVID-19 caused an acute volume collapse in FY2020 — revenue cratered 25% to $639M, triggering impairment charges and accelerating restructuring under new CEO Paul Diaz, who began divesting non-core assets.</li><li>Five consecutive years of operating losses (2020-2024) totaling over $700M — despite revenue growing back to $838M by FY2024, operating expenses of $926M exceeded revenue, with SGA costs of $560M remaining disproportionately high.</li><li>Turnaround centers on myChoice CDx (HRD testing for PARP inhibitors) and GeneSight pharmacogenomics — both growing well in 2023-2024, but margin recovery from +21% to -15% (-36pp swing) has been very slow.</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Myriad Genetics represents a textbook case of a monopoly rent-dependent business that failed to transition after its legal moat was destroyed. For nearly two decades, Myriad held exclusive patent rights to BRCA1/BRCA2 gene testing, generating operating margins above 20% with minimal competitive threat. The Supreme Court's 2013 ruling that naturally occurring DNA segments cannot be patented eliminated this barrier, and competitors — Invitae, Ambry Genetics, Color Genomics, and later Tempus AI — entered with lower-priced panels that steadily eroded Myriad's pricing power.</p>
+<p>Management responded with aggressive acquisition-led diversification, spending over $1B on GeneSight (psychiatry pharmacogenomics), Counsyl (prenatal screening), Vectra (rheumatoid arthritis), and other assets. While revenue briefly peaked at $851M in FY2019, combined SGA spending rose ~$200M annually, creating a company spread too thin across unrelated therapeutic areas. COVID-19 then collapsed elective testing volumes (-25% in FY2020), forcing impairments and restructuring. Under new leadership, Myriad divested non-core assets and refocused on oncology (myChoice CDx/HRD testing, BRACAnalysis CDx) and mental health (GeneSight). By FY2024, revenue recovered to $838M and the operating loss narrowed to -14.7%, suggesting the turnaround may be gaining traction — but five consecutive years of losses totaling $700M+ reflect the enormous cost of losing a once-dominant franchise.</p>
+                </div>
+        </div>
+        <div class="outlier-entry outlier-positive">
+            <div class="outlier-header">
+                <div class="outlier-indicator positive">&#9650;</div>
+                <div class="outlier-company">
+                    <h3>Natera, Inc. (NTRA)</h3>
+                    <span class="outlier-tag positive">GROWTH &AMP; PROFITABILITY OUTLIER</span>
+                </div>
+            </div>
+            <div class="outlier-metrics">
+                
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue CAGR</span>
+                    <span class="metric-value pos">+27.7%</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Revenue (2015&rarr;2024)</span>
+                    <span class="metric-value">$188M &rarr; $1.7B</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Margin Change</span>
+                    <span class="metric-value pos">+18.7pp</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Op. Margin (2015&rarr;2024)</span>
+                    <span class="metric-value">-31.8% &rarr; -13.1%</span>
+                </div>
+            </div>
+            <div class="outlier-cost-changes"><span class="cost-change-chip">R&D +9.1pp</span><span class="cost-change-chip">SG&A -8.7pp</span></div>
+            
+                <div class="outlier-drivers">
+                    <h4>Key Drivers</h4>
+                    <ul><li>Signatera personalized ctDNA MRD test emerged as the transformational growth driver — the bespoke tumor-informed approach designs custom 16-gene panels from each patient's tumor, achieving high sensitivity for minimal residual disease detection across multiple solid tumor types. Rapid adoption in colorectal, breast, and bladder cancer monitoring.</li><li>Revenue grew 9x from $188M (2015) to $1.7B (2024) at ~28% CAGR — driven by the dual engines of Women's Health (Panorama NIPT prenatal screening, ~60% of revenue) and the rapidly scaling Oncology segment (Signatera, ~40% and growing faster).</li><li>Panorama NIPT established commercial infrastructure and lab scale — the non-invasive prenatal test became one of the most widely used cell-free DNA screens for chromosomal abnormalities, building Natera's nationwide sales force, payer relationships, and high-throughput lab capabilities that enabled the oncology expansion.</li><li>Operating margin improved from -32% to -13% (+19pp) as revenue scaled against a high-fixed-cost lab and commercial infrastructure — though Natera remains unprofitable due to ongoing investment in Signatera market development and an aggressive sales force expansion.</li><li>Guideline inclusion and clinical evidence for Signatera accelerated adoption — NCCN guidelines recommend ctDNA MRD testing in colorectal cancer, and prospective clinical trials (CIRCULATE, DYNAMIC) validated the clinical utility of MRD-guided treatment decisions, driving both oncologist adoption and payer coverage expansion.</li></ul>
+                </div>
+            
+                <div class="outlier-narrative">
+                    <p>Natera's emergence as one of the fastest-growing companies in oncology diagnostics is driven by its strategic expansion from prenatal genetic testing into cancer monitoring via Signatera. Founded as a prenatal genetics company, Natera built a large-scale cfDNA analysis platform for its Panorama non-invasive prenatal test (NIPT), which screens for chromosomal abnormalities like trisomy 21 from maternal blood. By 2018-2019, Panorama was generating hundreds of millions in annual revenue and had established Natera's nationwide commercial infrastructure, CLIA-certified laboratory, and payer contracting capabilities.</p>
+<p>The pivotal strategic bet was Signatera, a personalized circulating tumor DNA (ctDNA) test for minimal residual disease (MRD) detection and cancer recurrence monitoring. Unlike panel-based approaches that look for known mutations, Signatera uses whole exome sequencing of each patient's tumor to design a custom 16-gene panel, then monitors blood samples for those specific mutations at ultra-high sensitivity. This tumor-informed approach has demonstrated strong clinical evidence across colorectal cancer (the largest market, supported by the CIRCULATE and DYNAMIC trials), breast cancer, bladder cancer, and other solid tumors. NCCN guidelines now recommend ctDNA MRD testing in colorectal cancer management, providing a critical adoption and reimbursement catalyst.</p>
+<p>The financial trajectory reflects the dual-engine model: Women's Health (Panorama) provides stable, high-volume revenue (~60% of $1.7B), while Oncology (Signatera) is growing faster and driving incremental margin improvement. Operating margin improved from -32% (2015) to -13% (2024), a 19pp improvement driven by revenue scaling against fixed lab infrastructure costs. R&D intensity remains high (reflected in the +9.1pp R&D-to-revenue increase) as Natera expands Signatera's clinical evidence base, while SGA efficiency improved (-8.7pp) as the commercial team scales across both franchises. The path to profitability depends on continued Signatera volume growth and payer coverage expansion for MRD monitoring indications.</p>
+                </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         SEGMENT SUMMARY TABLE
+         ============================================================ -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Segment Summary</h2>
+            <span class="section-label">Financials</span>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="left">Segment</th>
+                    <th>Revenue</th>
+                    <th>Share</th>
+                    <th>Growth</th>
+                    <th>COGS</th>
+                    <th>R&amp;D</th>
+                    <th>S&amp;M</th>
+                    <th>G&amp;A</th>
+                    <th>Total Costs</th>
+                    <th>Invested Capital</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#4a6741"></span>
+                    Tissue Dx
+                </td>
+                <td class="num">$4.8B</td>
+                <td class="num">24%</td>
+                <td class="num"><span class="positive">9.2%</span></td>
+                <td class="num">31.3%</td>
+                <td class="num">6.5%</td>
+                <td class="num">16.9%</td>
+                <td class="num">11.4%</td>
+                <td class="num">66.1%</td>
+                <td class="num">$11.1B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#7b6b4a"></span>
+                    CDx
+                </td>
+                <td class="num">$989M</td>
+                <td class="num">5%</td>
+                <td class="num"><span class="positive">5.7%</span></td>
+                <td class="num">36.4%</td>
+                <td class="num">20.9%</td>
+                <td class="num">32.5%</td>
+                <td class="num">23.8%</td>
+                <td class="num">113.6%</td>
+                <td class="num">$1.7B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#5c7a6f"></span>
+                    Lab Reference
+                </td>
+                <td class="num">$4.1B</td>
+                <td class="num">21%</td>
+                <td class="num"><span class="positive">3.1%</span></td>
+                <td class="num">57.9%</td>
+                <td class="num">3.1%</td>
+                <td class="num">14.7%</td>
+                <td class="num">18.4%</td>
+                <td class="num">94.0%</td>
+                <td class="num">$5.7B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#8b6f5e"></span>
+                    Precision Onc
+                </td>
+                <td class="num">$2.4B</td>
+                <td class="num">12%</td>
+                <td class="num"><span class="positive">24.0%</span></td>
+                <td class="num">30.9%</td>
+                <td class="num">21.5%</td>
+                <td class="num">45.4%</td>
+                <td class="num">31.7%</td>
+                <td class="num">129.5%</td>
+                <td class="num">$4.3B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#6b7f5e"></span>
+                    Hereditary
+                </td>
+                <td class="num">$701M</td>
+                <td class="num">4%</td>
+                <td class="num"><span class="positive">0.2%</span></td>
+                <td class="num">46.1%</td>
+                <td class="num">18.2%</td>
+                <td class="num">25.5%</td>
+                <td class="num">28.0%</td>
+                <td class="num">117.8%</td>
+                <td class="num">$1.0B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#7a5f6b"></span>
+                    Screening
+                </td>
+                <td class="num">$3.5B</td>
+                <td class="num">17%</td>
+                <td class="num"><span class="positive">4.4%</span></td>
+                <td class="num">45.4%</td>
+                <td class="num">81.5%</td>
+                <td class="num">54.7%</td>
+                <td class="num">58.3%</td>
+                <td class="num">240.0%</td>
+                <td class="num">$9.3B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#5e6f7a"></span>
+                    NGS Profiling
+                </td>
+                <td class="num">$2.0B</td>
+                <td class="num">10%</td>
+                <td class="num"><span class="negative">-1.8%</span></td>
+                <td class="num">41.6%</td>
+                <td class="num">12.4%</td>
+                <td class="num">13.8%</td>
+                <td class="num">9.2%</td>
+                <td class="num">77.1%</td>
+                <td class="num">$2.7B</td>
+            </tr>
+            <tr>
+                <td class="seg-name-cell">
+                    <span class="seg-dot" style="background:#8b7b4a"></span>
+                    Liquid Biopsy
+                </td>
+                <td class="num">$1.3B</td>
+                <td class="num">7%</td>
+                <td class="num"><span class="positive">20.0%</span></td>
+                <td class="num">39.7%</td>
+                <td class="num">42.8%</td>
+                <td class="num">42.2%</td>
+                <td class="num">28.3%</td>
+                <td class="num">153.0%</td>
+                <td class="num">$1.6B</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================
+         COST STRUCTURE CHART
+         ============================================================ -->
+    
+    <div class="card">
+        <div class="card-header">
+            <h2>Cost Structure</h2>
+            <span class="section-label">Unit Economics</span>
+        </div>
+        <p class="chart-description">Cost breakdown as percentage of revenue by company</p>
+        <div class="chart-frame">
+            <iframe src="cost_breakdown.html" style="height:900px" loading="lazy"></iframe>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         COST STRUCTURE DATA
+         ============================================================ -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Cost Structure by Segment</h2>
+            <span class="section-label">Unit Economics</span>
+        </div>
+        
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#4a6741"></span>
+                    Tissue Dx
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>THERMO FISHER SCIENTIFIC INC. - Thermo Fisher Scientific (Tissue Dx)</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">3.2%</td>
+                    <td class="num">12.0%</td>
+                    <td class="num">8.0%</td>
+                    <td class="num">23.3%</td>
+                    <td class="num"><span class="positive">+76.7%</span></td>
+                </tr>
+                <tr>
+                    <td>HOLOGIC INC - Hologic (Tissue Dx)</td>
+                    <td class="num">5.5%</td>
+                    <td class="num">6.8%</td>
+                    <td class="num">14.5%</td>
+                    <td class="num">10.2%</td>
+                    <td class="num">36.9%</td>
+                    <td class="num"><span class="positive">+63.1%</span></td>
+                </tr>
+                <tr>
+                    <td>AGILENT TECHNOLOGIES, INC. - Agilent Technologies (DAKO) (Tissue Dx)</td>
+                    <td class="num">45.7%</td>
+                    <td class="num">7.4%</td>
+                    <td class="num">14.5%</td>
+                    <td class="num">9.6%</td>
+                    <td class="num">77.1%</td>
+                    <td class="num"><span class="positive">+22.9%</span></td>
+                </tr>
+                <tr>
+                    <td>DANAHER CORP /DE/ - Danaher (Leica Biosystems) (Tissue Dx)</td>
+                    <td class="num">40.5%</td>
+                    <td class="num">6.6%</td>
+                    <td class="num">19.5%</td>
+                    <td class="num">13.0%</td>
+                    <td class="num">79.6%</td>
+                    <td class="num"><span class="positive">+20.4%</span></td>
+                </tr>
+                <tr>
+                    <td>BIO-TECHNE Corp - Bio-Techne (Tissue Dx)</td>
+                    <td class="num">33.6%</td>
+                    <td class="num">8.3%</td>
+                    <td class="num">24.1%</td>
+                    <td class="num">16.1%</td>
+                    <td class="num">82.2%</td>
+                    <td class="num"><span class="positive">+17.8%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#7b6b4a"></span>
+                    CDx
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>AGILENT TECHNOLOGIES, INC. - Agilent Technologies (CDx)</td>
+                    <td class="num">45.7%</td>
+                    <td class="num">7.4%</td>
+                    <td class="num">14.5%</td>
+                    <td class="num">9.6%</td>
+                    <td class="num">77.1%</td>
+                    <td class="num"><span class="positive">+22.9%</span></td>
+                </tr>
+                <tr>
+                    <td>EXACT SCIENCES CORP - Exact Sciences (CDx)</td>
+                    <td class="num">30.5%</td>
+                    <td class="num">15.6%</td>
+                    <td class="num">32.4%</td>
+                    <td class="num">28.3%</td>
+                    <td class="num">106.8%</td>
+                    <td class="num"><span class="negative">-6.8%</span></td>
+                </tr>
+                <tr>
+                    <td>MYRIAD GENETICS INC - Myriad Genetics (CDx)</td>
+                    <td class="num">30.1%</td>
+                    <td class="num">13.5%</td>
+                    <td class="num">33.9%</td>
+                    <td class="num">32.9%</td>
+                    <td class="num">110.5%</td>
+                    <td class="num"><span class="negative">-10.5%</span></td>
+                </tr>
+                <tr>
+                    <td>Guardant Health, Inc. - Guardant Health (CDx)</td>
+                    <td class="num">39.2%</td>
+                    <td class="num">47.1%</td>
+                    <td class="num">49.4%</td>
+                    <td class="num">24.4%</td>
+                    <td class="num">160.0%</td>
+                    <td class="num"><span class="negative">-60.0%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#5c7a6f"></span>
+                    Lab Reference
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>INTERPACE BIOSCIENCES, INC.</td>
+                    <td class="num">36.2%</td>
+                    <td class="num">1.4%</td>
+                    <td class="num">24.8%</td>
+                    <td class="num">20.2%</td>
+                    <td class="num">82.7%</td>
+                    <td class="num"><span class="positive">+17.3%</span></td>
+                </tr>
+                <tr>
+                    <td>QUEST DIAGNOSTICS INC - Quest Diagnostics (Lab Reference)</td>
+                    <td class="num">67.1%</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">10.8%</td>
+                    <td class="num">7.2%</td>
+                    <td class="num">85.1%</td>
+                    <td class="num"><span class="positive">+14.9%</span></td>
+                </tr>
+                <tr>
+                    <td>LABCORP HOLDINGS INC. - Labcorp (Lab Reference)</td>
+                    <td class="num">72.1%</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">10.3%</td>
+                    <td class="num">6.9%</td>
+                    <td class="num">89.3%</td>
+                    <td class="num"><span class="positive">+10.7%</span></td>
+                </tr>
+                <tr>
+                    <td>NEOGENOMICS INC</td>
+                    <td class="num">56.1%</td>
+                    <td class="num">4.7%</td>
+                    <td class="num">12.8%</td>
+                    <td class="num">39.3%</td>
+                    <td class="num">112.9%</td>
+                    <td class="num"><span class="negative">-12.9%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#8b6f5e"></span>
+                    Precision Onc
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>CASTLE BIOSCIENCES INC</td>
+                    <td class="num">18.1%</td>
+                    <td class="num">15.7%</td>
+                    <td class="num">36.1%</td>
+                    <td class="num">24.1%</td>
+                    <td class="num">94.0%</td>
+                    <td class="num"><span class="positive">+6.0%</span></td>
+                </tr>
+                <tr>
+                    <td>VERACYTE, INC.</td>
+                    <td class="num">35.7%</td>
+                    <td class="num">15.5%</td>
+                    <td class="num">21.4%</td>
+                    <td class="num">24.8%</td>
+                    <td class="num">97.5%</td>
+                    <td class="num"><span class="positive">+2.5%</span></td>
+                </tr>
+                <tr>
+                    <td>EXACT SCIENCES CORP - Exact Sciences (Precision Onc)</td>
+                    <td class="num">30.5%</td>
+                    <td class="num">15.6%</td>
+                    <td class="num">32.4%</td>
+                    <td class="num">28.3%</td>
+                    <td class="num">106.8%</td>
+                    <td class="num"><span class="negative">-6.8%</span></td>
+                </tr>
+                <tr>
+                    <td>BIODESIX INC</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">13.4%</td>
+                    <td class="num">67.7%</td>
+                    <td class="num">45.1%</td>
+                    <td class="num">126.2%</td>
+                    <td class="num"><span class="negative">-26.2%</span></td>
+                </tr>
+                <tr>
+                    <td>Tempus AI, Inc. - Tempus AI (Precision Onc)</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">21.5%</td>
+                    <td class="num">65.4%</td>
+                    <td class="num">43.6%</td>
+                    <td class="num">130.5%</td>
+                    <td class="num"><span class="negative">-30.5%</span></td>
+                </tr>
+                <tr>
+                    <td>Guardant Health, Inc. - Guardant Health (Precision Onc)</td>
+                    <td class="num">39.2%</td>
+                    <td class="num">47.1%</td>
+                    <td class="num">49.4%</td>
+                    <td class="num">24.4%</td>
+                    <td class="num">160.0%</td>
+                    <td class="num"><span class="negative">-60.0%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#6b7f5e"></span>
+                    Hereditary
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>Natera, Inc. - Natera (Hereditary)</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">23.8%</td>
+                    <td class="num">29.7%</td>
+                    <td class="num">19.8%</td>
+                    <td class="num">73.4%</td>
+                    <td class="num"><span class="positive">+26.6%</span></td>
+                </tr>
+                <tr>
+                    <td>MYRIAD GENETICS INC - Myriad Genetics (Hereditary)</td>
+                    <td class="num">30.1%</td>
+                    <td class="num">13.5%</td>
+                    <td class="num">33.9%</td>
+                    <td class="num">32.9%</td>
+                    <td class="num">110.5%</td>
+                    <td class="num"><span class="negative">-10.5%</span></td>
+                </tr>
+                <tr>
+                    <td>Fulgent Genetics, Inc. - Fulgent Genetics (Hereditary)</td>
+                    <td class="num">62.2%</td>
+                    <td class="num">17.2%</td>
+                    <td class="num">12.8%</td>
+                    <td class="num">31.1%</td>
+                    <td class="num">123.3%</td>
+                    <td class="num"><span class="negative">-23.3%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#7a5f6b"></span>
+                    Screening
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>HOLOGIC INC - Hologic (Screening)</td>
+                    <td class="num">5.5%</td>
+                    <td class="num">6.8%</td>
+                    <td class="num">14.5%</td>
+                    <td class="num">10.2%</td>
+                    <td class="num">36.9%</td>
+                    <td class="num"><span class="positive">+63.1%</span></td>
+                </tr>
+                <tr>
+                    <td>EXACT SCIENCES CORP - Exact Sciences (Screening)</td>
+                    <td class="num">30.5%</td>
+                    <td class="num">15.6%</td>
+                    <td class="num">32.4%</td>
+                    <td class="num">28.3%</td>
+                    <td class="num">106.8%</td>
+                    <td class="num"><span class="negative">-6.8%</span></td>
+                </tr>
+                <tr>
+                    <td>Guardant Health, Inc. - Guardant Health (Screening)</td>
+                    <td class="num">39.2%</td>
+                    <td class="num">47.1%</td>
+                    <td class="num">49.4%</td>
+                    <td class="num">24.4%</td>
+                    <td class="num">160.0%</td>
+                    <td class="num"><span class="negative">-60.0%</span></td>
+                </tr>
+                <tr>
+                    <td>GRAIL, Inc.</td>
+                    <td class="num">106.6%</td>
+                    <td class="num">256.7%</td>
+                    <td class="num">122.6%</td>
+                    <td class="num">170.3%</td>
+                    <td class="num">656.1%</td>
+                    <td class="num"><span class="negative">-556.1%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#5e6f7a"></span>
+                    NGS Profiling
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>THERMO FISHER SCIENTIFIC INC. - Ion Torrent NGS</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">3.2%</td>
+                    <td class="num">12.0%</td>
+                    <td class="num">8.0%</td>
+                    <td class="num">23.3%</td>
+                    <td class="num"><span class="positive">+76.7%</span></td>
+                </tr>
+                <tr>
+                    <td>AGILENT TECHNOLOGIES, INC. - Agilent SureSelect</td>
+                    <td class="num">45.7%</td>
+                    <td class="num">7.4%</td>
+                    <td class="num">14.5%</td>
+                    <td class="num">9.6%</td>
+                    <td class="num">77.1%</td>
+                    <td class="num"><span class="positive">+22.9%</span></td>
+                </tr>
+                <tr>
+                    <td>ILLUMINA, INC. - Illumina (NGS Profiling)</td>
+                    <td class="num">37.5%</td>
+                    <td class="num">26.7%</td>
+                    <td class="num">15.0%</td>
+                    <td class="num">10.0%</td>
+                    <td class="num">89.2%</td>
+                    <td class="num"><span class="positive">+10.8%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cost-segment-block">
+                <h4>
+                    <span class="seg-dot" style="background:#8b7b4a"></span>
+                    Liquid Biopsy
+                </h4>
+                <table class="data-table cost-table">
+                    <thead>
+                        <tr>
+                            <th class="left">Company</th>
+                            <th>COGS</th>
+                            <th>R&D</th>
+                            <th>S&M</th>
+                            <th>G&A</th>
+                            <th>Total Costs</th>
+                            <th>Profitability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                <tr>
+                    <td>Natera, Inc. - Natera (Liquid Biopsy)</td>
+                    <td class="num"><span class="na">--</span></td>
+                    <td class="num">23.8%</td>
+                    <td class="num">29.7%</td>
+                    <td class="num">19.8%</td>
+                    <td class="num">73.4%</td>
+                    <td class="num"><span class="positive">+26.6%</span></td>
+                </tr>
+                <tr>
+                    <td>Guardant Health, Inc. - Guardant Health (Liquid Biopsy)</td>
+                    <td class="num">39.2%</td>
+                    <td class="num">47.1%</td>
+                    <td class="num">49.4%</td>
+                    <td class="num">24.4%</td>
+                    <td class="num">160.0%</td>
+                    <td class="num"><span class="negative">-60.0%</span></td>
+                </tr>
+                <tr>
+                    <td>Adaptive Biotechnologies Corp - Adaptive Biotechnologies (Liquid Biopsy)</td>
+                    <td class="num">40.3%</td>
+                    <td class="num">57.5%</td>
+                    <td class="num">47.4%</td>
+                    <td class="num">40.7%</td>
+                    <td class="num">185.9%</td>
+                    <td class="num"><span class="negative">-85.9%</span></td>
+                </tr>
+                    </tbody>
+                </table>
+            </div>
+    </div>
+
+    <!-- ============================================================
+         KEY OBSERVATIONS
+         ============================================================ -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Key Observations</h2>
+            <span class="section-label">Insights</span>
+        </div>
+        <div class="observations-grid">
+            <div class="obs-item"><span class="obs-bullet"></span><b>Tissue Dx</b> leads profitability at <b>20%</b> operating margin</div>
+<div class="obs-item"><span class="obs-bullet"></span><b>Screening</b> is unprofitable at <b>-79%</b> operating margin</div>
+<div class="obs-item"><span class="obs-bullet"></span><b>Precision Onc</b> is the fastest growing segment at <b>24%</b> YoY</div>
+<div class="obs-item"><span class="obs-bullet"></span><b>Tissue Dx</b> is the largest segment at <b>$4.8B</b> revenue</div>
+<div class="obs-item"><span class="obs-bullet"></span>Total addressable market: <b>$19.8B</b> across <b>8</b> segments</div>
+<div class="obs-item"><span class="obs-bullet"></span>Data sourced from SEC 10-K filings via XBRL extraction. Overall confidence: <b>MEDIUM</b></div>
+
+        </div>
+    </div>
+
+    <!-- ============================================================
+         METHODOLOGY
+         ============================================================ -->
+    <div class="methodology-section">
+        <h3>Methodology</h3>
+        <ul>
+            <li>Data extracted from SEC 10-K filings via EdgarTools for 21 public companies.</li>
+<li>Fiscal year analyzed: 2024. Historical data: 5 years.</li>
+<li>Cost categories normalized: SG&A split using historical/peer ratios where available.</li>
+<li>Invested capital computed as Total Assets - Current Liabilities (proxy).</li>
+<li>Market share stability computed across 9 years (10yr history, conglomerates excluded, revenue-weighted).</li>
+<li>Confidence levels: H = direct XBRL, M = derived/secondary, L = estimated.</li>
+
+        </ul>
+        <div class="confidence-key">
+            <span><span class="conf-tag conf-high">HIGH</span> Direct from audited XBRL filing</span>
+            <span><span class="conf-tag conf-med">MED</span> Derived or secondary source</span>
+            <span><span class="conf-tag conf-low">LOW</span> Estimate or interpolation</span>
+        </div>
+    </div>
+
+    <div class="report-footer">
+        Industry Analysis System &middot; Data from SEC EDGAR &middot; 2026-02-19
+    </div>
+
+</div>
+
+</body>
+</html>
